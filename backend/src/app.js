@@ -41,7 +41,7 @@ app.use((req, res, next) => {
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'LaundryKu REST API is running',
+    message: 'Renova REST API is running',
   });
 });
 
