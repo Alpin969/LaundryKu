@@ -25,10 +25,18 @@ router.get('/:id', ordersController.detail);
 router.patch('/:id/status', requireRole('ADMIN'), ordersController.ubahStatus);
 router.patch('/:id/berat-asli', requireRole('ADMIN'), ordersController.isiBeratAsli);
 
+// Admin mengonfirmasi uang tunai sudah diterima. Metode pembayaran lain
+// langsung dianggap lunas saat pesanan dibuat, jadi tidak melewati endpoint ini.
+router.patch('/:id/bayar', requireRole('ADMIN'), ordersController.konfirmasiBayar);
+
 // Pembatalan bisa dilakukan customer (pesanan sendiri) maupun admin.
 router.patch('/:id/batal', ordersController.batalkan);
 
 // unggahFoto mengurai multipart/form-data dengan nama field "photo".
 router.patch('/:id/foto', unggahFoto.single('photo'), ordersController.unggahFoto);
+
+// Menghapus foto pesanan. Pemilik pesanan maupun admin boleh melakukannya,
+// sama seperti aturan pengunggahan foto di atas.
+router.delete('/:id/foto', ordersController.hapusFoto);
 
 module.exports = router;
